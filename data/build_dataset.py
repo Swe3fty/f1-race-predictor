@@ -47,7 +47,7 @@ def quali_gap(quali: pd.DataFrame) -> pd.Series:
 
     return gap_percentage
 
-
+#==== QUALIFYING Transform ============#
 def get_quali(year: int, rnd: int) -> pd.DataFrame:
     """Jolpica sometimes answers 429 Too Many Requests -> wait and retry"""
     for attempt in range(5):
@@ -62,7 +62,9 @@ rows = []
 #======= LOAD ALL YEAR SEASON ======= #
 for year in SEASONS :
     schedule = fastf1.get_event_schedule(year, include_testing=False)
-    schedule = schedule[schedule["EventDate"] < pd.Timestamp.now()] # Exlcude races after our date for 2026 race
+    schedule = schedule[schedule["EventDate"] < pd.Timestamp("2026-10-26")] # Exlcude races after our date for 2026 race
+    circuit = ERGAST.get_race_schedule(season=year)
+    circuit_serie = circuit.set_index('round')['circuitId']
 
     # ======= LOAD GP & RACE ======= #
     for index, event in schedule.iterrows():
@@ -72,6 +74,7 @@ for year in SEASONS :
         results = race.results[RESULTS_COLS].copy()
         results["Year"] = year
         results["Round"] = event["RoundNumber"]
+        results["CircuitId"] = circuit_serie[event["RoundNumber"]]
 
         try :
             weather = weather_at_start(race.weather_data)
@@ -93,7 +96,7 @@ for year in SEASONS :
 df = pd.concat(rows, ignore_index=True)
 
 
-df = df[["Year","Round","Abbreviation", "DriverId", "TeamName", "TeamColor","GridPosition","QualiGap","Position","Time","Points","Laps","Status","RainAtStart","TrackTempAtStart"]]
+df = df[["Year","Round","CircuitId","Abbreviation", "DriverId", "TeamName", "TeamColor","GridPosition","QualiGap","Position","Time","Points","Laps","Status","RainAtStart","TrackTempAtStart"]]
 
 # == Save to parquet file == #
 df.to_parquet(OUT)
