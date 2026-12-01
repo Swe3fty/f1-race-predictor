@@ -1,0 +1,31 @@
+{
+  "baku": "street",
+  "jeddah": "street",
+  "marina_bay": "street",
+  "monaco": "street",
+  "vegas": "street",
+
+  "albert_park": "semi_street",
+  "madring": "semi_street",
+  "miami": "semi_street",
+  "villeneuve": "semi_street",
+
+  "americas": "permanent",
+  "bahrain": "permanent",
+  "catalunya": "permanent",
+  "hungaroring": "permanent",
+  "imola": "permanent",
+  "interlagos": "permanent",
+  "losail": "permanent",
+  "monza": "permanent",
+  "red_bull_ring": "permanent",
+  "ricard": "permanent",
+  "rodriguez": "permanent",
+  "sepang": "permanent",
+  "shanghai": "permanent",
+  "silverstone": "permanent",
+  "spa": "permanent",
+  "suzuka": "permanent",
+  "yas_marina": "permanent",
+  "zandvoort": "permanent"
+}
